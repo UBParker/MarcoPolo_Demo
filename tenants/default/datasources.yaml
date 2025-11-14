@@ -1,0 +1,52 @@
+datasources:
+  # PostgreSQL Database Connection
+  POSTGRES_DEMO:
+    type: postgres
+    connection:
+      host: localhost
+      port: 5432
+      database: marcopolo_demo
+      # Credentials will be stored securely via MarcoPolo
+    capabilities:
+      - query
+    description: "Local PostgreSQL database with customer and stock preferences"
+
+  # TwelveData Stock API
+  TWELVEDATA_API:
+    type: api
+    base_url: https://api.twelvedata.com
+    authentication:
+      type: api_key
+      # API key will be stored securely via MarcoPolo
+    endpoints:
+      price:
+        path: /price
+        method: GET
+        parameters:
+          - symbol
+          - apikey
+      quote:
+        path: /quote
+        method: GET
+        parameters:
+          - symbol
+          - apikey
+      time_series:
+        path: /time_series
+        method: GET
+        parameters:
+          - symbol
+          - interval
+          - apikey
+    capabilities:
+      - query
+    description: "TwelveData API for real-time stock market data"
+
+  # DuckDB for analytics
+  DUCKDB:
+    type: duckdb
+    connection:
+      database: ":memory:"
+    capabilities:
+      - query
+    description: "In-memory DuckDB for data analysis and joining query results"
